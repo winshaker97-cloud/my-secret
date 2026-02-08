@@ -1,0 +1,31 @@
+// src/utils/roleUtils.js
+
+// Импортируем весь JSON-файл напрямую. 
+// Путь '../../townsquare/src/roles.json' должен быть корректным.
+import rolesData from '../../townsquare/src/roles.json';
+
+// Функция loadAllRoles теперь просто возвращает массив ролей из импортированных данных.
+export const loadAllRoles = () => {
+    // В зависимости от структуры JSON-файла, возможно, понадобится 
+    // обратиться к конкретному ключу, например rolesData.roles
+    // Если roles.json это просто массив [...] то оставляем rolesData
+    return rolesData; 
+};
+
+// Функция getRoleDataMap теперь использует импортированные данные.
+export const getRoleDataMap = () => {
+    const roleMap = {};
+    const roles = loadAllRoles(); // Получаем список ролей
+
+    roles.forEach(role => {
+        if (role && role.id) {
+            // Используем локальные пути к иконкам из папки /public
+            roleMap[role.id] = { 
+                name: role.name, 
+                iconUrl: `/${role.id}.png` 
+            };
+        }
+    });
+    
+    return roleMap;
+};
